@@ -1,0 +1,308 @@
+/* ==========================================================================
+   남재희 포트폴리오 — style.css
+   외부 폰트/라이브러리 없이 시스템 폰트와 CSS 변수만 사용합니다.
+   ========================================================================== */
+
+:root {
+  --ink:        #14181f;
+  --ink-soft:   #444d5c;
+  --ink-faint:  #6b7480;
+  --line:       #e2e6ec;
+  --bg:         #ffffff;
+  --bg-alt:     #f5f7fa;
+  --bg-dark:    #14181f;
+  --accent:     #1d63d1;
+  --accent-ink: #0f4aa8;
+  --accent-bg:  #eaf1fd;
+
+  --wrap:       1080px;
+  --radius:     14px;
+  --gap:        28px;
+  --section-y:  clamp(56px, 8vw, 104px);
+
+  --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+          "Apple SD Gothic Neo", "Malgun Gothic", system-ui, "Helvetica Neue", sans-serif;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  /* 발표 화면에서 읽히도록 기본 본문을 키움 */
+  font-size: clamp(17px, 1.15vw, 19px);
+  line-height: 1.75;
+  word-break: keep-all;      /* 한글 단어 중간에서 줄바꿈되지 않도록 */
+  overflow-wrap: break-word; /* 긴 URL·이메일은 강제 줄바꿈 */
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+
+a { color: var(--accent-ink); }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 12px 20px;
+  background: var(--ink);
+  color: #fff;
+  z-index: 10;
+}
+.skip-link:focus { left: 12px; top: 12px; }
+
+/* --- 레이아웃 ------------------------------------------------------------ */
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 40px);
+}
+
+.section { padding: var(--section-y) 0; }
+.section--alt { background: var(--bg-alt); }
+
+.eyebrow {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  margin-bottom: 12px;
+}
+
+.section__title {
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  margin-bottom: 28px;
+}
+
+.lead {
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  color: var(--ink-soft);
+  max-width: 62ch;
+}
+.lead + .lead { margin-top: 18px; }
+.lead--center { margin-left: auto; margin-right: auto; text-align: center; }
+
+/* --- 히어로 -------------------------------------------------------------- */
+
+.hero {
+  background: var(--bg-dark);
+  color: #fff;
+  /* 상단 왼쪽에서 은은하게 밝아지는 단색 계열 배경 */
+  background-image: radial-gradient(120% 90% at 12% 0%, #22304a 0%, #14181f 62%);
+}
+
+.hero__inner {
+  padding-top: clamp(64px, 11vw, 132px);
+  padding-bottom: clamp(64px, 11vw, 132px);
+}
+
+.hero .eyebrow { color: #7fa9f0; }
+
+.hero__name {
+  font-size: clamp(3rem, 9vw, 5.2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  margin-bottom: 20px;
+}
+
+.hero__tagline {
+  font-size: clamp(1.25rem, 3vw, 1.9rem);
+  line-height: 1.55;
+  font-weight: 500;
+  color: #cfd7e4;
+  max-width: 24ch;
+  margin-bottom: 40px;
+}
+
+/* --- 버튼 ---------------------------------------------------------------- */
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.btn-row--center { justify-content: center; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;           /* 터치 타깃 확보 */
+  padding: 14px 30px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn--primary:hover { background: #164fae; }
+
+.btn--ghost {
+  background: transparent;
+  border-color: currentColor;
+  color: inherit;
+}
+.hero .btn--ghost { color: #dbe3f0; }
+.hero .btn--ghost:hover { background: rgba(255, 255, 255, 0.12); }
+.section .btn--ghost { color: var(--ink); }
+.section .btn--ghost:hover { background: rgba(20, 24, 31, 0.06); }
+
+/* --- 카드 그리드 --------------------------------------------------------- */
+
+.grid {
+  display: grid;
+  gap: var(--gap);
+}
+.grid--3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(24px, 3vw, 34px);
+}
+
+.card__num {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.card__tag {
+  align-self: flex-start;
+  background: var(--accent-bg);
+  color: var(--accent-ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+
+.card__title {
+  font-size: clamp(1.25rem, 2vw, 1.45rem);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  margin-bottom: 12px;
+}
+
+.card__body {
+  color: var(--ink-soft);
+  font-size: 1rem;
+  margin-bottom: 20px;
+}
+
+.card__proof,
+.card__result {
+  margin-top: auto;           /* 카드 높이가 달라도 근거 줄을 아래에 정렬 */
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 0.97rem;
+  color: var(--ink);
+}
+
+.proof-label {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  vertical-align: 2px;
+}
+
+.card--work { background: var(--bg); }
+
+/* --- 기술 칩 ------------------------------------------------------------- */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.chip {
+  padding: 12px 22px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-alt);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* --- 연락 / 푸터 --------------------------------------------------------- */
+
+.section--contact { text-align: center; }
+.section--contact .eyebrow,
+.section--contact .section__title { text-align: center; }
+.section--contact .lead { margin-bottom: 32px; }
+
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 32px 0;
+  color: var(--ink-faint);
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+/* --- 모바일 (390px 기준) ------------------------------------------------- */
+
+@media (max-width: 640px) {
+  .grid--3 { grid-template-columns: 1fr; }   /* 카드 무조건 세로 스택 */
+
+  .btn-row { flex-direction: column; }        /* 버튼 겹침 방지 */
+  .btn { width: 100%; }
+
+  .hero__tagline { max-width: none; }
+  .chip { font-size: 1rem; padding: 10px 18px; }
+}
+
+/* --- 접근성 / 인쇄 ------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+@media print {
+  .hero { background: #fff; color: #000; }
+  .hero__tagline { color: #333; }
+  .btn { border: 1px solid #666; color: #000; background: #fff; }
+  .section--alt { background: #fff; }
+}
